@@ -25,7 +25,8 @@ small{display:block;margin-top:10px;color:#8a7650;font-size:12px}
    같은 주소(origin)라 예전 앱의 기기 기록(localStorage)이 남아 있음 → 서버에 24시간 맡기고 새 주소(#mv=코드)로 이동(새 앱이 자동으로 가져감) */
 (function(){
   var st=document.getElementById('st'),go=document.getElementById('go'),NEW='https://arvis1.com/';
-  function move(u){st.textContent='새 주소로 이동해요…';setTimeout(function(){location.replace(u)},1200)}
+  /* 안내(홈 화면에 추가)를 읽을 시간 8초 — 버튼을 누르면 바로 */
+  function move(u){var t=8,pre=st.textContent;(function tick(){st.textContent=pre+' · '+t+'초 뒤 새 주소로 이동해요';if(t--<=0)location.replace(u);else setTimeout(tick,1000)})()}
   var o={},n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('mv_')!==0){o[k]=localStorage.getItem(k);n++}}}catch(e){}
   var has=('gt_code' in o)||('gt_tk' in o)||n>3;
   if(!has){st.textContent='옮길 기록이 없어요.';move(NEW);return}
