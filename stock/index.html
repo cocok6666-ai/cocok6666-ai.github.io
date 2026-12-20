@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아르비스가 이사했어요 · arvis1.com</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1220;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1f1a12}
+.c{width:min(92vw,420px);background:#fffaf0;border:1px solid #e3cf9e;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{margin:0 0 6px;font-size:21px;color:#5a3a06}.u{font-size:26px;font-weight:800;color:#b45309;letter-spacing:.5px;margin:4px 0 12px}
+p{margin:8px 0;font-size:14.5px;line-height:1.6}.st{font-size:13px;color:#7a5a20;min-height:20px}
+a.go{display:block;text-align:center;margin:14px 0 10px;padding:13px;border-radius:12px;background:#d97706;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.how{background:#fff;border:1px solid #eadbb8;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.65}
+small{display:block;margin-top:10px;color:#8a7650;font-size:12px}
+</style></head>
+<body><div class="c">
+<h1>🏠 아르비스가 새 주소로 이사했어요</h1>
+<div class="u">arvis1.com</div>
+<p>이 주소(예전 주소)는 더 이상 운영하지 않아요. 이 폰에 남아 있는 기록(가상투자·매매수첩·승인 코드·설정)을 챙겨서 새 주소로 옮겨 드릴게요.</p>
+<div class="st" id="st">기록 확인 중…</div>
+<a class="go" id="go" href="https://arvis1.com/">새 주소로 가기</a>
+<div class="how"><b>새 주소에서 홈 화면에 추가해 주세요</b><br>· 안드로이드(크롬): 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>· 아이폰(사파리): 아래 공유 버튼(□↑) → <b>홈 화면에 추가</b><br>· 추가한 뒤 <b>예전 아이콘은 지워 주세요</b></div>
+<small>ⓒ 아르비스 개발자 · 문의 iyagogo@kakao.com</small>
+</div>
+<script>
+/* 2026-12-20: 예전 주소(cocok6666-ai.github.io/stock/)로 설치한 홈 화면 앱이 404가 되던 문제.
+   같은 주소(origin)라 예전 앱의 기기 기록(localStorage)이 남아 있음 → 서버에 24시간 맡기고 새 주소(#mv=코드)로 이동(새 앱이 자동으로 가져감) */
+(function(){
+  var st=document.getElementById('st'),go=document.getElementById('go'),NEW='https://arvis1.com/';
+  function move(u){st.textContent='새 주소로 이동해요…';setTimeout(function(){location.replace(u)},1200)}
+  var o={},n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('mv_')!==0){o[k]=localStorage.getItem(k);n++}}}catch(e){}
+  var has=('gt_code' in o)||('gt_tk' in o)||n>3;
+  if(!has){st.textContent='옮길 기록이 없어요.';move(NEW);return}
+  st.textContent='기록 '+n+'개를 챙기는 중…';
+  fetch('https://arvis-feed.cocok6666.workers.dev/move/put',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.c)throw 0;var u=NEW+'#mv='+j.c;go.href=u;st.textContent='기록을 챙겼어요 ✔';move(u)})
+    .catch(function(){st.textContent='기록을 맡기지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요. (기록 없이 가려면 아래 버튼)'});
+})();
+</script>
+</body></html>
